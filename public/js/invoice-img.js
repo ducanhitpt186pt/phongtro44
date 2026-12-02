@@ -1,6 +1,7 @@
 // Mẫu hóa đơn dùng chung cho màn hình (HTML) và ảnh JPG tải về/gửi Zalo (vẽ bằng canvas, không cần thư viện ngoài).
 import { dmy } from './util.js';
 import { apiUrl } from './api.js';
+import { savePhotos } from './save-photos.js';
 const n = (x) => (Number(x) || 0).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
 const vnd = (x) => `${n(Math.round(x))} đ`;
 const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -79,5 +80,5 @@ export async function renderBill(m) {
 export async function saveBill(m, { share = false } = {}) {
   const blob = await renderBill(m); const file = new File([blob], m.file, { type: 'image/jpeg' });
   if (share && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `Hóa đơn ${m.room}` }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'cancelled'; } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = m.file; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); return 'downloaded';
+  return savePhotos([file], { title: `Hóa đơn ${m.room}` }); // điện thoại: bảng chia sẻ → "Lưu hình ảnh" vào Ảnh; máy tính: tải file
 }

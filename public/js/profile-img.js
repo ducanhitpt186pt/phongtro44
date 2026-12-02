@@ -2,6 +2,7 @@
 // Mỗi trang tối đa 2 người; phòng có nhiều người hơn thì tạo thêm trang (mỗi trang một ảnh).
 import { dmy, GENDER } from './util.js';
 import { D, apiUrl, today } from './api.js';
+import { savePhotos } from './save-photos.js';
 
 const W = 1654, H = 2339, M = 90;
 const FONT = '"SVN-Avo","Inter",-apple-system,"Segoe UI",Roboto,sans-serif';
@@ -20,7 +21,7 @@ export function roomMembers(roomId) {
 const fields = (p, main, start) => ({
   dob: p.dob ? dmy(p.dob) : '—', gender: GENDER[p.gender] || '—', phone: p.phone || '—',
   cccd: p.noId ? 'Chưa có (trẻ em)' : p.cccd || '—',
-  issue: main ? [p.cccdIssueDate ? dmy(p.cccdIssueDate) : '', p.cccdIssuePlace].filter(Boolean).join(' · ') || '—' : '—',
+  issue: p.noId ? '—' : [p.cccdIssueDate ? dmy(p.cccdIssueDate) : '', p.cccdIssuePlace].filter(Boolean).join(' · ') || '—', // cả chủ hợp đồng lẫn người ở cùng
   start: dmy(start), address: p.address || '—', hometown: p.hometown || '—',
 });
 async function loadImg(meta) {
@@ -96,6 +97,7 @@ export async function buildRoomProfile(roomId) {
 }
 export async function downloadRoomProfile(roomId) {
   const pages = await buildRoomProfile(roomId);
-  for (const [i, pg] of pages.entries()) { const a = document.createElement('a'); a.href = URL.createObjectURL(pg.blob); a.download = pg.file; document.body.append(a); a.click(); await new Promise((r) => setTimeout(r, 700 * (i + 1 < pages.length ? 1 : 0) + 100)); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
-  return pages.length;
+  const files = pages.map((pg) => new File([pg.blob], pg.file, { type: 'image/jpeg' }));
+  const how = await savePhotos(files, { title: 'Hồ sơ khách' });
+  return { n: pages.length, how };
 }

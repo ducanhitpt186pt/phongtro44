@@ -1,3 +1,7 @@
+# Phiên bản 2026-12-02-a
+- **Tải Ảnh Hồ Sơ Khách Theo Phòng**: người ở cùng nay hiện đủ **Ngày cấp / Nơi cấp** CCCD (bản cũ chỉ hiện cho chủ hợp đồng, người ở cùng bị "—"). Trẻ em chưa có CCCD vẫn hiện "—".
+- **Lưu thẳng vào ứng dụng Ảnh trên iPhone / iPad / điện thoại**: ảnh hồ sơ khách (tất cả các trang cùng lúc) và nút "Tải hóa đơn (ảnh JPG)" mở bảng Chia sẻ → chọn **"Lưu hình ảnh" / "Lưu N hình ảnh"**. Lần đầu iPhone có thể hỏi quyền thêm vào Ảnh → bấm Cho phép. Nếu điện thoại chặn vì tạo ảnh lâu, hiện hộp "Ảnh đã sẵn sàng" với nút **LƯU VÀO ẢNH**. Máy tính vẫn tải file về thư mục Tải xuống như cũ.
+
 # Phiên bản 2026-11-30-o
 - Thẻ "Cần làm": ghi chú đặt trong ngoặc sau số tiền, ví dụ "Nợ cũ: 2.600.000 đ ( Tiền Phòng + Điện Nước T9 , T10 )", "Thu thêm: 300.000 đ ( Tiền Điện Tháng 11 )".
 

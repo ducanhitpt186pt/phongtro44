@@ -81,6 +81,9 @@ acts['del-tenant'] = async (el) => {
 
 acts['profile-img'] = async (el) => {
   el.disabled = true; const old = el.innerHTML; el.textContent = 'Đang tạo ảnh…';
-  try { const n = await downloadRoomProfile(el.dataset.room); toast(n > 1 ? `Đã tải ${n} ảnh A4 (phòng có hơn 2 người nên chia nhiều trang)` : 'Đã tải ảnh hồ sơ khách (A4 dọc)'); }
+  try {
+    const { n, how } = await downloadRoomProfile(el.dataset.room); const pages = n > 1 ? ` (${n} trang – phòng có hơn 2 người nên chia nhiều trang)` : '';
+    if (how === 'shared') toast(`Xong${pages}`); else if (how === 'downloaded') toast(n > 1 ? `Đã tải ${n} ảnh A4 (phòng có hơn 2 người nên chia nhiều trang)` : 'Đã tải ảnh hồ sơ khách (A4 dọc)');
+  }
   catch (e) { toast(e.message, 'err'); } finally { el.disabled = false; el.innerHTML = old; }
 };
