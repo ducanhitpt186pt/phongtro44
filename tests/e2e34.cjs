@@ -36,7 +36,7 @@ const { execSync } = require('child_process'); const { chromium } = require(exec
   ok(jp.size > 20000 && jp.red.length === 2, `ảnh JPG hóa đơn tạo được (${jp.size} byte), có 2 ghi chú đỏ`);
   // thẻ Cần làm (trang trong)
   await pg.goto(H + '#/dashboard'); await pg.reload(); await pg.waitForSelector('.note.task'); const cards = await pg.$$eval('.note.task', (e) => e.map((x) => x.innerText)); const c4 = cards.find((x) => x.startsWith('Phòng 4')) || '';
-  ok(c4.includes('Cần làm: Thu tiền') && c4.includes('Nợ cũ: 2.900.000 đ – Nợ tiền phòng tháng 10') && c4.includes('Thu thêm: 200.000 đ – Sửa khóa'), 'Tổng quan (trong): ghi chú nợ cũ + thu thêm dưới dòng Cần làm');
+  ok(c4.includes('Cần làm: Thu tiền') && c4.includes('Nợ cũ: 2.900.000 đ ( Nợ tiền phòng tháng 10 )') && c4.includes('Thu thêm: 200.000 đ ( Sửa khóa )'), 'Tổng quan (trong): ghi chú nợ cũ + thu thêm dưới dòng Cần làm');
   ok(await pg.$$eval('.note.task .t-note', (els) => els.length >= 2 && els.every((e) => getComputedStyle(e).color !== 'rgb(0, 0, 0)')), 'ghi chú thẻ chữ đỏ');
   // báo cáo: hóa đơn vừa lập phải có (kể cả đến hạn sau hôm nay), tự cập nhật
   await pg.goto(H + '#/reports'); await pg.waitForSelector('.rep-group'); let rep = await pg.innerText('#rep'); const inv = (await data()).db.invoices.filter((x) => x.roomId === 'room-4').pop();
@@ -60,10 +60,10 @@ const { execSync } = require('child_process'); const { chromium } = require(exec
   await pg.click('button[data-act=adjust]'); await pg.waitForSelector(A); await pg.fill(A + 'input[name=reason]', 'x'); await pg.click(A + 'button[type=submit]'); await pg.waitForTimeout(800); ok((await pg.innerText('#toast')).includes('Chưa có gì thay đổi'), 'không thay đổi gì → báo "Chưa có gì thay đổi để lưu"'); await pg.keyboard.press('Escape');
   // nút Sửa ở trang phòng + trong hộp thoại Thanh toán
   await pg.goto(H + '#/room/room-4'); await pg.waitForSelector('tr.click'); ok(!!(await pg.$('tr.click button[data-act=adjust]')), 'trang phòng: hóa đơn mới nhất có nút Sửa');
-  await pg.goto(H + '#/dashboard'); await pg.waitForSelector('.note.task'); const c4b = (await pg.$$eval('.note.task', (e) => e.map((x) => x.innerText))).find((x) => x.startsWith('Phòng 4')) || ''; ok(c4b.includes('Nợ cũ: 3.000.000 đ – Nợ tháng 9 và 10') && c4b.includes('Thu thêm: 250.000 đ – Thay ổ khóa'), 'thẻ Cần làm cập nhật theo số và ghi chú vừa sửa');
+  await pg.goto(H + '#/dashboard'); await pg.waitForSelector('.note.task'); const c4b = (await pg.$$eval('.note.task', (e) => e.map((x) => x.innerText))).find((x) => x.startsWith('Phòng 4')) || ''; ok(c4b.includes('Nợ cũ: 3.000.000 đ ( Nợ tháng 9 và 10 )') && c4b.includes('Thu thêm: 250.000 đ ( Thay ổ khóa )'), 'thẻ Cần làm cập nhật theo số và ghi chú vừa sửa');
   // trang ngoài
   const pub = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); await pub.goto(H); await pub.waitForSelector('.note.task'); const pc = (await pub.$$eval('.note.task', (e) => e.map((x) => x.innerText))).find((x) => x.startsWith('Phòng 4')) || '';
-  ok(pc.includes('Nợ cũ: 3.000.000 đ – Nợ tháng 9 và 10') && pc.includes('Thu thêm: 250.000 đ – Thay ổ khóa'), 'Tổng quan (trang ngoài): có ghi chú nợ cũ + thu thêm');
+  ok(pc.includes('Nợ cũ: 3.000.000 đ ( Nợ tháng 9 và 10 )') && pc.includes('Thu thêm: 250.000 đ ( Thay ổ khóa )'), 'Tổng quan (trang ngoài): có ghi chú nợ cũ + thu thêm');
   ok(!errs.length, 'không lỗi JS ' + errs.join(' | '));
   await b.close();
 })();
