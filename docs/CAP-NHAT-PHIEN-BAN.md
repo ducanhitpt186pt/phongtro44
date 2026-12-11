@@ -1,3 +1,7 @@
+# Phiên bản 2026-12-11-a
+- **Nhắc nợ – dòng TỔNG NỢ**: các khoản nợ của cùng một người (cùng tên, không phân biệt hoa/thường, cùng loại Cần Thu/Cần Trả) được xếp liền nhau. Người có **từ 2 khoản trở lên** có thêm 1 khung đỏ "TỔNG NỢ – TÊN NGƯỜI" ghi tổng số tiền và từng lần nợ. Người chỉ có 1 khoản thì không hiện tổng. Áp dụng ở cả trang Tổng quan (sau đăng nhập) và trang ngoài.
+- **Nút "Trang Chủ"**: nút trắng "Trang Chủ" ở đầu mọi trang; mục đầu tiên của thanh menu đổi tên thành "Trang Chủ" (trên điện thoại luôn nằm ở thanh dưới cùng); trên máy tính có thêm nút xanh lá "Trang Chủ" nổi ở mép phải khi đang ở trang khác. Bấm là về trang Tổng quan.
+
 # Phiên bản 2026-12-02-a
 - **Tải Ảnh Hồ Sơ Khách Theo Phòng**: người ở cùng nay hiện đủ **Ngày cấp / Nơi cấp** CCCD (bản cũ chỉ hiện cho chủ hợp đồng, người ở cùng bị "—"). Trẻ em chưa có CCCD vẫn hiện "—".
 - **Lưu thẳng vào ứng dụng Ảnh trên iPhone / iPad / điện thoại**: ảnh hồ sơ khách (tất cả các trang cùng lúc) và nút "Tải hóa đơn (ảnh JPG)" mở bảng Chia sẻ → chọn **"Lưu hình ảnh" / "Lưu N hình ảnh"**. Lần đầu iPhone có thể hỏi quyền thêm vào Ảnh → bấm Cho phép. Nếu điện thoại chặn vì tạo ảnh lâu, hiện hộp "Ảnh đã sẵn sàng" với nút **LƯU VÀO ẢNH**. Máy tính vẫn tải file về thư mục Tải xuống như cũ.

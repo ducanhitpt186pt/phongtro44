@@ -10,13 +10,24 @@ const DAYS = (d, t) => Math.max(0, Math.round((Date.parse(`${t}T00:00:00Z`) - Da
 const KL = { receivable: 'Cần Thu', payable: 'Cần Trả' }; const kindOf = (d) => (d.kind === 'payable' ? 'payable' : 'receivable');
 const ym = (s) => `Tháng ${Number(s.slice(5))}/${s.slice(0, 4)}`;
 
-// Thẻ thông báo nợ – dùng ở Tổng quan (có nút Trả nợ) và trang chủ công khai (chỉ xem)
+// Thẻ thông báo nợ – dùng ở Tổng quan (có nút Trả nợ) và trang chủ công khai (chỉ xem).
+// Các khoản của CÙNG 1 người (cùng tên, cùng loại Cần Thu/Cần Trả) xếp liền nhau; người có từ 2 khoản trở lên có thêm 1 dòng TỔNG NỢ.
+const nameKey = (d) => `${d.kind === 'payable' ? 'p' : 'r'}|${String(d.name || '').trim().replace(/\s+/g, ' ').toLowerCase()}`;
+export function groupDebts(items) {
+  const groups = new Map();
+  for (const d of items) { const k = nameKey(d); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(d); }
+  return [...groups.values()];
+}
 export function debtNotices(items, { actions = false } = {}) {
   if (!items?.length) return html``;
-  return html`<h2 class="sec">Nhắc nợ (${items.length})</h2><div class="notices" style="margin-top:0">${items.map((d) => html`<article class="note ${d.kind === 'payable' ? 'red' : 'orange'}${actions || d.id ? ' link' : ''}" ${actions ? raw(`data-act="debt-detail" data-id="${d.id}" title="Bấm để xem chi tiết khoản nợ"`) : d.id ? html`data-act="pub-debt" data-id="${d.id}" data-name="${d.name}" title="Đăng nhập để xem chi tiết khoản nợ"` : ''}><h3>${String(d.name).toUpperCase()} <span class="badge ${d.kind === 'payable' ? 'red' : 'orange'}">${KL[d.kind || 'receivable']}</span></h3>
+  const card = (d) => html`<article class="note ${d.kind === 'payable' ? 'red' : 'orange'}${actions || d.id ? ' link' : ''}" ${actions ? raw(`data-act="debt-detail" data-id="${d.id}" title="Bấm để xem chi tiết khoản nợ"`) : d.id ? html`data-act="pub-debt" data-id="${d.id}" data-name="${d.name}" title="Đăng nhập để xem chi tiết khoản nợ"` : ''}><h3>${String(d.name).toUpperCase()} <span class="badge ${d.kind === 'payable' ? 'red' : 'orange'}">${KL[d.kind || 'receivable']}</span></h3>
     <dl><dt>Ngày nợ</dt><dd>${dmy(d.date)} <span class="muted small">(${d.days} ngày)</span></dd><dt>Còn nợ</dt><dd><span class="money">${vnd(d.remaining)}</span></dd></dl>
-    ${actions ? html`<div class="nact"><button class="btn green sm" data-act="debt-pay" data-id="${d.id}">${icon('check', '1.1em')} ${d.kind === 'payable' ? 'Trả nợ' : 'Thu nợ'}</button></div>` : ''}</article>`)}</div>`;
+    ${actions ? html`<div class="nact"><button class="btn green sm" data-act="debt-pay" data-id="${d.id}">${icon('check', '1.1em')} ${d.kind === 'payable' ? 'Trả nợ' : 'Thu nợ'}</button></div>` : ''}</article>`;
+  const total = (g) => html`<article class="note debt-total"><h3>TỔNG NỢ – ${String(g[0].name).toUpperCase()} <span class="tsum">${vnd(g.reduce((s, d) => s + (d.remaining || 0), 0))}</span></h3>
+    <div class="tsub">${g.length} lần nợ: ${g.map((d) => `${dmy(d.date)} (${vnd(d.remaining)})`).join(' + ')}</div></article>`;
+  return html`<h2 class="sec">Nhắc nợ (${items.length})</h2><div class="notices" style="margin-top:0">${groupDebts(items).map((g) => html`${g.map(card)}${g.length > 1 ? total(g) : ''}`)}</div>`;
 }
+
 // Bấm vào thẻ Nhắc nợ ở Tổng quan → hộp chi tiết khoản nợ (nút Thu nợ/Trả nợ trên thẻ vẫn hoạt động như cũ)
 acts['debt-detail'] = (el) => {
   const d = D().debts.find((x) => x.id === el.dataset.id); if (!d) return;
